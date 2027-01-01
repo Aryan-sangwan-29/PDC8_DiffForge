@@ -275,3 +275,17 @@ footer a:hover { color: var(--accent); }
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* Fix metric text overlap on long emails/values */
+.metrics-strip {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.metric {
+  min-width: 0;
+}
+.metric strong {
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
