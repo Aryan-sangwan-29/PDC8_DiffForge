@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeSuite — profile</title>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <div class="bg-scene">
+    <div class="bg-canvas"></div>
+    <div class="bg-beam"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>ForgeSuite</a>
+    <nav class="nav-links">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="studio.html" href="studio.html">Studio</a>
+      <a data-page="compare.html" href="compare.html">Compare</a>
+      <a data-page="inspector.html" href="inspector.html">Inspector</a>
+      <a data-page="history.html" href="history.html">History</a>
+      <a data-page="profile.html" href="profile.html">Profile</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn ghost" id="themeBtn" type="button" onclick="toggleTheme()">Light</button>
+      <div id="authSlot"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>ForgeSuite</h4>
+        <p style="color:var(--muted);font-size:0.9rem;max-width:42ch;margin:0">Unified engineering workbench for code diffs, dependency checks, concurrency safety, config audits, latency profiling, and merge risk analysis.</p>
+      </div>
+      <div>
+        <h4>Workspace</h4>
+        <a href="index.html">Home</a>
+        <a href="studio.html">Studio</a>
+        <a href="compare.html">Compare</a>
+      </div>
+      <div>
+        <h4>Account & Audits</h4>
+        <a href="inspector.html">Inspector</a>
+        <a href="history.html">History</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 ForgeSuite</span>
+      <span>Multi-Engine Engineering Platform</span>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/engines/patchEngine.js"></script>
+  <script src="js/engines/depCutEngine.js"></script>
+  <script src="js/engines/lockTraceEngine.js"></script>
+  <script src="js/engines/envShieldEngine.js"></script>
+  <script src="js/engines/spanLensEngine.js"></script>
+  <script src="js/engines/mergeRadarEngine.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -10,28 +10,35 @@
     localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
     const btn = document.getElementById("themeBtn");
     if (btn) btn.textContent = isLight ? "Dark" : "Light";
+    window.dispatchEvent(new Event("forgesuite:theme"));
   };
 
   window.getAuthUser = function () {
-    try { return JSON.parse(localStorage.getItem(USER_KEY) || "null"); }
-    catch { return null; }
+    try {
+      const u = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+      return u && u.email ? u : null;
+    } catch { return null; }
+  };
+
+  window.setAuthUser = function (user) {
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    window.renderAuthNav();
+  };
+
+  window.logoutUser = function () {
+    localStorage.removeItem(USER_KEY);
+    window.renderAuthNav();
+    location.href = "index.html";
   };
 
   window.renderAuthNav = function () {
     const slot = document.getElementById("authSlot");
     if (!slot) return;
     const u = window.getAuthUser();
-    if (u && u.name) {
-      slot.innerHTML = `<span class="user-chip">${u.name}</span><button class="btn ghost" type="button" id="logoutBtn">Logout</button>`;
-      document.getElementById("logoutBtn").onclick = () => {
-        localStorage.removeItem(USER_KEY);
-        window.renderAuthNav();
-      };
+    if (u) {
+      slot.innerHTML = `<a class="user-chip" href="profile.html" style="text-decoration:none">${u.name || "Engineer"}</a><button class="btn ghost" type="button" onclick="logoutUser()">Logout</button>`;
     } else {
-      slot.innerHTML = `<button class="btn" type="button" id="loginOpenBtn">Login</button>`;
-      document.getElementById("loginOpenBtn").onclick = () => {
-        document.getElementById("loginModal").classList.add("open");
-      };
+      slot.innerHTML = `<a class="btn" href="index.html#login">Login Required</a>`;
     }
   };
 
@@ -39,20 +46,5 @@
     const btn = document.getElementById("themeBtn");
     if (btn) btn.textContent = document.body.classList.contains("light") ? "Dark" : "Light";
     window.renderAuthNav();
-
-    const modal = document.getElementById("loginModal");
-    const closeBtn = document.getElementById("closeLogin");
-    const form = document.getElementById("loginForm");
-    if (closeBtn && modal) closeBtn.onclick = () => modal.classList.remove("open");
-    if (form && modal) {
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        const name = document.getElementById("loginName").value.trim() || "Developer";
-        const email = document.getElementById("loginEmail").value.trim();
-        localStorage.setItem(USER_KEY, JSON.stringify({ name, email }));
-        modal.classList.remove("open");
-        window.renderAuthNav();
-      };
-    }
   });
 })();
