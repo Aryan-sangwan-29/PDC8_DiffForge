@@ -54,7 +54,3 @@ PDC8_DiffForge/
 - **Backend / Serverless:** Node.js on Vercel Serverless Functions (`api/`)
 - **Database:** Neon Serverless Postgres (`audit_snapshots` table with `JSONB` payload)
 - **Hosting & CI:** GitHub + Vercel
-
-## Dependencies
-- **Runtime:** `@neondatabase/serverless` (`^0.9.5`)
-- **Local Preview (optional):** `npx serve .` (Node.js / npm)
