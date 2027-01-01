@@ -4,7 +4,7 @@
 In real engineering teams, college hackathons, and PDC sprints, bugs rarely happen in isolation. A developer fixes a function locally, only to hit a hidden `eval()` or hardcoded secret in code review, an unused heavy package bloating the bundle, a circular lock/deadlock during concurrent writes, a `CORS_ORIGIN=*` or `DATABASE_URL` mismatch in production, an N+1 query slowing down an API waterfall, or a semantic merge overlap across branches. Most teams juggle separate scripts and browser tabs, so audits are skipped and snapshots get lost.
 
 ## Live Deployment (Vercel)
-- Live URL: 
+- Live URL: https://pdc8diffforge.vercel.app/
 
 ## Solution
 ForgeSuite unifies six engineering audit engines—**PatchTrace** (diff & code risks), **DepCut** (dependency pruning), **LockTrace** (lock/deadlock checks), **EnvShield** (masked env/config audit), **SpanLens** (latency waterfall), and **MergeRadar** (semantic branch overlap)—inside a single static multi-page workbench. Vercel Serverless Functions expose lightweight API endpoints (`/api/health`, `/api/init`, `/api/snapshots`) backed by **Neon Postgres** (`audit_snapshots`), with a `localStorage` fallback so the UI stays usable even before database setup.
