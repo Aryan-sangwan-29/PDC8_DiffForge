@@ -7,16 +7,69 @@
   <link rel="stylesheet" href="css/theme.css" />
 </head>
 <body>
-  <nav class="nav">
-    <span class="brand">ForgeSuite</span>
-    <a data-page="index.html" href="index.html">Overview</a>
-    <a data-page="studio.html" href="studio.html">Studio</a>
-    <a data-page="compare.html" href="compare.html">Compare</a>
-    <a data-page="inspector.html" href="inspector.html">Inspector</a>
-    <a data-page="history.html" href="history.html">History</a>
-    <button class="btn secondary spacer" type="button" onclick="toggleTheme()">Theme</button>
-  </nav>
-  <main class="wrap" id="app"></main>
+  <div class="bg-fx">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <header class="nav">
+    <a class="brand" href="index.html"><span class="brand-dot"></span>ForgeSuite</a>
+    <nav class="nav-links">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="studio.html" href="studio.html">Studio</a>
+      <a data-page="compare.html" href="compare.html">Compare</a>
+      <a data-page="inspector.html" href="inspector.html">Inspector</a>
+      <a data-page="history.html" href="history.html">History</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn ghost" id="themeBtn" type="button" onclick="toggleTheme()">Light</button>
+      <div id="authSlot"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>ForgeSuite</h4>
+        <p style="color:var(--muted);font-size:0.9rem;max-width:42ch;margin:0">Unified engineering workbench for code diffs, dependency checks, concurrency safety, config audits, latency profiling, and merge risk analysis.</p>
+      </div>
+      <div>
+        <h4>Workspace</h4>
+        <a href="index.html">Home</a>
+        <a href="studio.html">Studio</a>
+        <a href="compare.html">Compare</a>
+      </div>
+      <div>
+        <h4>Audits</h4>
+        <a href="inspector.html">Inspector</a>
+        <a href="history.html">History</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 ForgeSuite</span>
+      <span>Built for clean engineering reviews</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>Sign in to ForgeSuite</h3>
+      <p>Keep your workspace preferences and snapshots tagged to your session.</p>
+      <form id="loginForm">
+        <label>Name</label>
+        <input id="loginName" type="text" placeholder="Aryan" required style="margin-bottom:12px" />
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" required style="margin-bottom:16px" />
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button class="btn ghost" type="button" id="closeLogin">Cancel</button>
+          <button class="btn" type="submit">Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script src="js/theme.js"></script>
   <script src="js/engines/patchEngine.js"></script>
   <script src="js/engines/depCutEngine.js"></script>
