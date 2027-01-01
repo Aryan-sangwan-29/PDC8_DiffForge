@@ -9,31 +9,9 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const user = window.getAuthUser();
 
-  // Compulsory login for all pages except index.html
   if (!user && page !== "index.html") {
-    root.innerHTML = `
-      <div class="auth-gate">
-        <div class="eyebrow">Session Required</div>
-        <h2>Sign in to access ForgeSuite</h2>
-        <p>Authentication is required before opening Studio, Compare, Inspector, History, or Profile.</p>
-        <form id="gateForm">
-          <label>Engineer Name</label>
-          <input id="gateName" type="text" placeholder="Aryan" required style="margin-bottom:12px" />
-          <label>Work Email</label>
-          <input id="gateEmail" type="email" placeholder="aryan@forgesuite.dev" required style="margin-bottom:18px" />
-          <button class="btn" type="submit" style="width:100%;justify-content:center">Unlock Workspace</button>
-        </form>
-      </div>`;
-    document.getElementById("gateForm").onsubmit = (e) => {
-      e.preventDefault();
-      window.setAuthUser({
-        name: document.getElementById("gateName").value.trim() || "Engineer",
-        email: document.getElementById("gateEmail").value.trim(),
-        role: "Systems Engineer",
-        joinedAt: new Date().toISOString().slice(0, 10)
-      });
-      location.reload();
-    };
+    root.innerHTML = `<div class="container">${window.buildAuthBox("gateAuth", "login")}</div>`;
+    window.bindAuthBox("gateAuth", page);
     return;
   }
 
@@ -85,11 +63,11 @@
         <div class="container">
           <div class="eyebrow">Multi-Engine Engineering Platform</div>
           <h1>Audit diffs, locks, configs, and latency before merge.</h1>
-          <p>ForgeSuite unifies six specialized engines with visual telemetry, release-readiness scoring, and a compulsory engineer session.</p>
+          <p>ForgeSuite unifies six specialized engines with visual telemetry, release-readiness scoring, and account-based workspace access.</p>
           <div class="cta-row">
             ${user
               ? `<a class="btn" href="studio.html">Open Studio</a><a class="btn ghost" href="profile.html">View Profile</a>`
-              : `<a class="btn" href="#login">Sign In to Start</a><a class="btn ghost" href="#features">Explore Capabilities</a>`}
+              : `<a class="btn" href="#auth-signup">Create Account</a><a class="btn ghost" href="#auth-login">Login</a>`}
           </div>
         </div>
       </section>
@@ -129,36 +107,14 @@
         </section>
 
         ${!user ? `
-        <section class="section" id="login">
-          <div class="auth-gate" style="margin:0 auto">
-            <div class="eyebrow">Compulsory Access</div>
-            <h2>Engineer Sign In</h2>
-            <p>Sign in once to unlock Studio, Compare, Inspector, History, and Profile.</p>
-            <form id="homeLoginForm">
-              <label>Full Name</label>
-              <input id="homeName" type="text" placeholder="Aryan" required style="margin-bottom:12px" />
-              <label>Email Address</label>
-              <input id="homeEmail" type="email" placeholder="aryan@forgesuite.dev" required style="margin-bottom:16px" />
-              <button class="btn" type="submit" style="width:100%;justify-content:center">Sign In & Enter Studio</button>
-            </form>
-          </div>
+        <section class="section" id="auth-login">
+          <div id="auth-signup"></div>
+          ${window.buildAuthBox("homeAuth", location.hash === "#auth-signup" ? "signup" : "login")}
         </section>` : ""}
       </div>`;
 
     drawCharts();
-    const hl = document.getElementById("homeLoginForm");
-    if (hl) {
-      hl.onsubmit = (e) => {
-        e.preventDefault();
-        window.setAuthUser({
-          name: document.getElementById("homeName").value.trim() || "Engineer",
-          email: document.getElementById("homeEmail").value.trim(),
-          role: "Systems Engineer",
-          joinedAt: new Date().toISOString().slice(0, 10)
-        });
-        location.href = "studio.html";
-      };
-    }
+    if (!user) window.bindAuthBox("homeAuth", "studio.html");
   } else if (page === "studio.html") {
     root.innerHTML = `
       <div class="container section">
